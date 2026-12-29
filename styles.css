@@ -1,0 +1,470 @@
+/* ==========================================================================
+   MV Bodegón — Paleta extraída del logo: Crema (#f2ede0) + Negro (#111111)
+   ========================================================================== */
+
+:root {
+    --bg: #e9e3d5;              /* Crema cálido un poco más profundo para fondo */
+    --cream-logo: #f2ede0;      /* Exacto al círculo del logo de MV Bodegón */
+    --surface: #fcfaf5;         /* Superficie de tarjetas suave */
+    --text: #111111;            /* Negro tinta del logo */
+    --muted: #5c574f;           /* Gris cálido para textos secundarios */
+    --ink: #111111;
+    --ink-hover: #262522;
+    --border: #d5cdbc;          /* Borde arena cálido */
+    --soft: #ece6d8;
+    --danger: #9e2a2b;
+    --radius-card: 20px;
+    --radius-btn: 12px;
+    --shadow: 0 6px 24px rgba(17, 17, 17, 0.06);
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    padding: 0 0 2.5rem;
+}
+
+/* Banner superior crema idéntico al logo */
+.hero-banner {
+    width: 100%;
+    background: var(--cream-logo);
+    border-bottom: 2px solid var(--ink);
+    padding: 1.6rem 1rem;
+    margin-bottom: 1.35rem;
+    box-shadow: 0 6px 20px rgba(17, 17, 17, 0.06);
+}
+
+.hero-banner-inner {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-logo {
+    width: 170px;
+    height: 170px;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+}
+
+.page {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+/* Tarjetas */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 1.65rem 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.card-kicker {
+    margin: 0 0 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.card-title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 2.05rem;
+    font-weight: 600;
+    line-height: 1.08;
+    color: var(--ink);
+}
+
+.card-text {
+    margin: 0 0 1.25rem;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+/* Menú digital integrado */
+.menu-embed-wrap {
+    width: 100%;
+    height: 430px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--cream-logo);
+    margin-bottom: 1rem;
+}
+
+.menu-embed-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* Botones (Negro tinta + texto crema) */
+.btn-primary,
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-sans);
+    font-size: 0.93rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+    width: 100%;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--cream-logo);
+    padding: 0.95rem 1.2rem;
+}
+
+.btn-primary:hover {
+    background: var(--ink-hover);
+}
+
+.btn-primary:active {
+    transform: scale(0.99);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 0.78rem 0.95rem;
+}
+
+.btn-outline svg {
+    color: var(--ink);
+}
+
+.btn-outline:hover {
+    background: var(--soft);
+    border-color: var(--ink);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Ubicación */
+.location-item {
+    border-top: 1px solid var(--border);
+    padding-top: 1.15rem;
+}
+
+.location-name {
+    margin: 0 0 0.85rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+}
+
+.dual-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+}
+
+/* Selector de Reserva */
+.booking-block {
+    margin-bottom: 1.25rem;
+}
+
+.booking-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+}
+
+.booking-step {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.55rem;
+}
+
+.booking-label-row .booking-step {
+    margin-bottom: 0;
+}
+
+.booking-selected-preview {
+    font-size: 0.8rem;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* Calendario minimalista */
+.calendar-widget {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.9rem;
+    background: var(--cream-logo);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.7rem;
+}
+
+.cal-month-title {
+    font-family: var(--font-serif);
+    font-size: 1.38rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-transform: capitalize;
+}
+
+.cal-nav-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cal-nav-btn:hover {
+    background: var(--soft);
+    border-color: var(--ink);
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.28rem;
+    text-align: center;
+}
+
+.calendar-weekdays span {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding-bottom: 0.35rem;
+}
+
+.cal-day-btn {
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cal-day-btn:hover:not(:disabled) {
+    background: var(--soft);
+}
+
+.cal-day-btn.is-selected {
+    background: var(--ink);
+    color: var(--cream-logo);
+    font-weight: 600;
+}
+
+.cal-day-btn:disabled {
+    color: #bfb7a7;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+/* Horarios */
+.time-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.time-placeholder {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    border: 1px dashed var(--border);
+    background: var(--cream-logo);
+    color: var(--muted);
+    font-size: 0.86rem;
+    text-align: center;
+    line-height: 1.45;
+}
+
+.time-pill {
+    padding: 0.62rem 0.4rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--cream-logo);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.time-pill:hover {
+    background: var(--soft);
+    border-color: var(--ink);
+}
+
+.time-pill.is-selected {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cream-logo);
+}
+
+/* Contador de personas */
+.guests-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.45rem 0.6rem;
+    background: var(--cream-logo);
+}
+
+.qty-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--cream-logo);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.qty-btn:hover:not(:disabled) {
+    background: var(--ink-hover);
+}
+
+.qty-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.guests-display {
+    text-align: center;
+}
+
+.guests-display strong {
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-right: 0.3rem;
+}
+
+.guests-display span {
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+/* Inputs */
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.input-grid label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.28rem;
+}
+
+.input-grid input {
+    width: 100%;
+    padding: 0.72rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--cream-logo);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.input-grid input:focus {
+    border-color: var(--ink);
+    background: #ffffff;
+}
+
+.booking-error {
+    margin: 0.65rem 0 0;
+    font-size: 0.84rem;
+    color: var(--danger);
+    text-align: center;
+    font-weight: 500;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.footer {
+    text-align: center;
+    padding: 0.5rem 0;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
