@@ -5,8 +5,18 @@ const CONFIG = {
     minGuests: 1,
     maxGuests: 12,
     // 0 = Domingo, 1 = Lunes, 2 = Martes, 3 = Miércoles, 4 = Jueves, 5 = Viernes, 6 = Sábado
-    closedWeekdays: [], // Ajustá acá si cierran algún día fijo (ej: [1] para lunes)
-    defaultTimeSlots: ["12:00", "13:00", "14:00", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"]
+    // Cerrados: Domingo (0), Jueves (4) y Viernes (5)
+    closedWeekdays: [0, 4, 5],
+    // Horarios dinámicos según el día elegido
+    timeSlotsByWeekday: {
+        // Lunes y Sábado: 20:00 a 01:00
+        1: ["20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00", "23:30", "00:00"],
+        6: ["20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00", "23:30", "00:00"],
+        // Martes y Miércoles: 20:00 a 00:00
+        2: ["20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00"],
+        3: ["20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00"]
+    },
+    defaultTimeSlots: ["20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00"]
 };
 
 const MONTH_NAMES = [
@@ -46,7 +56,8 @@ function formatReadableDate(dateObj) {
 
 function getSlotsForSelectedDate() {
     if (!selectedDate) return [];
-    return CONFIG.defaultTimeSlots;
+    const day = selectedDate.getDay();
+    return CONFIG.timeSlotsByWeekday[day] || CONFIG.defaultTimeSlots;
 }
 
 function showError(msg) {
